@@ -1,0 +1,1378 @@
+/* ==========================================================================
+   Design : style inspiré d'apple.com (typographie système, verre dépoli,
+   pilules, coins arrondis). Aucune ressource de marque Apple n'est utilisée.
+   ========================================================================== */
+
+:root {
+  --font: -apple-system, BlinkMacSystemFont, system-ui, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+
+  --bg: #f5f5f7;
+  --surface: #fff;
+  --text: #1d1d1f;
+  --secondary: #6e6e73;
+  --border: rgba(0, 0, 0, 0.1);
+  --separator: rgba(60, 60, 67, 0.18);
+  --fill: rgba(118, 118, 128, 0.12);
+  --fill-strong: rgba(118, 118, 128, 0.22);
+  --glass: rgba(255, 255, 255, 0.72);
+  --handle: rgba(60, 60, 67, 0.3);
+  --blue: #0071e3;
+  --blue-tint: rgba(0, 113, 227, 0.1);
+  --selected-bg: rgba(0, 113, 227, 0.08);
+  /* Couleurs du texte « moins chère » et des pastilles (fond foncé, texte blanc lisible). */
+  --green: #248a3d;
+  --green-pin: #248a3d;
+  --red: #d70015;
+  --user-dot: #0a84ff;
+
+  --radius-card: 18px;
+  --radius-sheet: 22px;
+  --shadow: 0 4px 24px rgba(0, 0, 0, 0.08), 0 1px 3px rgba(0, 0, 0, 0.06);
+  --shadow-strong: 0 10px 40px rgba(0, 0, 0, 0.16);
+  --ease: cubic-bezier(0.25, 0.1, 0.25, 1);
+  --ease-sheet: cubic-bezier(0.32, 0.72, 0, 1);
+
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+
+  color-scheme: light dark;
+  font-family: var(--font);
+  font-size: 17px;
+  line-height: 1.47;
+  letter-spacing: -0.022em;
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-text-size-adjust: 100%;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #000;
+    --surface: #1c1c1e;
+    --text: #f5f5f7;
+    --secondary: #a1a1a6;
+    --border: rgba(255, 255, 255, 0.12);
+    --separator: rgba(84, 84, 88, 0.6);
+    --fill: rgba(118, 118, 128, 0.24);
+    --fill-strong: rgba(118, 118, 128, 0.36);
+    --glass: rgba(28, 28, 30, 0.72);
+    --handle: rgba(235, 235, 245, 0.3);
+    --blue: #2997ff;
+    --blue-tint: rgba(41, 151, 255, 0.16);
+    --selected-bg: rgba(41, 151, 255, 0.14);
+    --green: #30d158;
+    --red: #ff453a;
+    --shadow: 0 4px 24px rgba(0, 0, 0, 0.5);
+    --shadow-strong: 0 10px 40px rgba(0, 0, 0, 0.6);
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+a {
+  color: var(--blue);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+  letter-spacing: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: default;
+}
+
+:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--blue) 60%, transparent);
+  outline-offset: 2px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.secondary {
+  color: var(--secondary);
+  font-size: 13px;
+  letter-spacing: -0.01em;
+}
+
+.glass {
+  background: var(--glass);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  backdrop-filter: saturate(180%) blur(20px);
+}
+
+/* --------------------------------------------------------------------------
+   Boutons
+   -------------------------------------------------------------------------- */
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 980px;
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: background-color 0.2s var(--ease), transform 0.15s var(--ease), opacity 0.2s;
+}
+
+.button:hover {
+  text-decoration: none;
+}
+
+.button:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.button.primary {
+  background: var(--blue);
+  color: #fff;
+}
+
+.button.primary:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--blue) 88%, #000);
+}
+
+.button.tinted {
+  background: var(--blue-tint);
+  color: var(--blue);
+}
+
+.button.large {
+  min-height: 56px;
+  padding: 0 32px;
+  font-size: 17px;
+}
+
+.button:disabled {
+  opacity: 0.5;
+}
+
+.button svg {
+  font-size: 1.15em;
+  flex: none;
+}
+
+.link-button {
+  padding: 8px 0;
+  border: 0;
+  background: none;
+  color: var(--blue);
+  font-size: 17px;
+}
+
+.link-button:hover {
+  text-decoration: underline;
+}
+
+.icon-button {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--fill);
+  color: var(--text);
+  font-size: 20px;
+  transition: background-color 0.2s var(--ease), transform 0.15s var(--ease);
+}
+
+.icon-button:active:not(:disabled) {
+  transform: scale(0.92);
+}
+
+.icon-button.small {
+  width: 28px;
+  height: 28px;
+  font-size: 14px;
+  color: var(--secondary);
+}
+
+.icon-button.is-busy svg,
+.fab.is-busy svg {
+  animation: pulse-opacity 1s var(--ease) infinite alternate;
+}
+
+/* --------------------------------------------------------------------------
+   Écran d'accueil
+   -------------------------------------------------------------------------- */
+
+.welcome {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  padding: calc(var(--safe-top) + 20px) 24px calc(var(--safe-bottom) + 36px);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--bg);
+}
+
+/* Photo de fond floutée (agrandie pour cacher les bords transparents que crée le flou). */
+.welcome-bg {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: center / cover no-repeat;
+  filter: blur(14px) saturate(1.1);
+  transform: scale(1.12);
+  animation: fade-in 1.2s var(--ease) both;
+}
+
+/* Voile de lisibilité au-dessus de la photo. */
+.welcome-bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(245, 245, 247, 0.38) 0%, rgba(245, 245, 247, 0.75) 100%);
+}
+
+@media (prefers-color-scheme: dark) {
+  .welcome-bg::after {
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0.45) 0%, rgba(0, 0, 0, 0.8) 100%);
+  }
+}
+
+/* Le contenu se cale en bas de l'écran, sous le bandeau des marques. */
+.welcome-inner {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding-top: 40px;
+  width: 100%;
+  max-width: 940px;
+  margin: 0 auto;
+  animation: fade-up 0.9s var(--ease) both;
+}
+
+/* Bandeau des marques prises en charge (haut de l'accueil), qui défile en boucle. */
+.brand-strip {
+  margin: 0 -24px;
+  animation: fade-down 0.8s var(--ease) both;
+}
+
+.brand-strip-label {
+  margin-bottom: 12px;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--secondary);
+}
+
+.brand-strip-viewport {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 12%, #000 88%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 12%, #000 88%, transparent 100%);
+}
+
+.brand-strip-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 45s linear infinite;
+}
+
+.brand-strip-viewport:hover .brand-strip-track {
+  animation-play-state: paused;
+}
+
+/* Le padding droit égal à l'écart entre tuiles rend la boucle sans à-coup. */
+.brand-strip-list {
+  display: flex;
+  gap: 14px;
+  margin: 0;
+  padding: 4px 14px 8px 0;
+  list-style: none;
+}
+
+.brand-tile {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  width: 72px;
+}
+
+.brand-tile-logo {
+  display: grid;
+  place-items: center;
+  width: 60px;
+  height: 60px;
+  padding: 8px;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1), inset 0 0 0 0.5px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+}
+
+.brand-tile-logo img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  user-select: none;
+}
+
+.brand-tile-initial {
+  font-size: 22px;
+  font-weight: 700;
+  color: #6e6e73;
+}
+
+.brand-tile-name {
+  max-width: 100%;
+  overflow: hidden;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (prefers-color-scheme: dark) {
+  .brand-tile-logo {
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.5), 0 0 0 0.5px rgba(255, 255, 255, 0.2);
+  }
+}
+
+@media (min-width: 640px) {
+  .brand-strip-list {
+    gap: 18px;
+    padding-right: 18px;
+  }
+
+  .brand-tile {
+    width: 88px;
+  }
+
+  .brand-tile-logo {
+    width: 72px;
+    height: 72px;
+    border-radius: 18px;
+  }
+
+  .brand-tile-name {
+    font-size: 12px;
+  }
+}
+
+/* Moins d'animations : pas de défilement automatique, on fait défiler au doigt. */
+@media (prefers-reduced-motion: reduce) {
+  .brand-strip-viewport {
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .brand-strip-track {
+    animation: none;
+    padding-left: 24px;
+  }
+
+  .brand-strip-list[aria-hidden='true'] {
+    display: none;
+  }
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.welcome-title {
+  margin: 0 0 36px;
+  font-size: clamp(40px, 8vw, 72px);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+}
+
+.gradient-text {
+  display: block;
+  background: linear-gradient(90deg, var(--blue) 0%, #30c48d 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.welcome-label {
+  margin-bottom: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--secondary);
+  letter-spacing: -0.01em;
+}
+
+.chips {
+  display: flex;
+  gap: 8px;
+  margin: 0 -24px;
+  padding: 2px 24px 8px;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+}
+
+.chips::-webkit-scrollbar {
+  display: none;
+}
+
+.chip {
+  flex: none;
+  height: 40px;
+  padding: 0 16px;
+  border: 1px solid var(--border);
+  border-radius: 980px;
+  /* Verre dépoli : lisible sur la photo de fond. */
+  background: var(--glass);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  backdrop-filter: saturate(180%) blur(20px);
+  font-size: 15px;
+  font-weight: 500;
+  scroll-snap-align: start;
+  transition: background-color 0.2s var(--ease), color 0.2s var(--ease), border-color 0.2s var(--ease);
+}
+
+.chip[aria-checked='true'] {
+  background: var(--text);
+  border-color: var(--text);
+  color: var(--bg);
+}
+
+.chip-skeleton {
+  flex: none;
+  height: 40px;
+  border-radius: 980px;
+}
+
+.welcome-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+  margin-top: 36px;
+}
+
+.inline-error {
+  margin-top: 18px;
+  color: var(--red);
+  font-size: 15px;
+}
+
+.welcome .postal-form {
+  margin-top: 14px;
+}
+
+@media (min-width: 640px) {
+  .welcome-actions {
+    flex-direction: row;
+    align-items: center;
+    gap: 24px;
+  }
+
+  .chips {
+    flex-wrap: wrap;
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+  }
+}
+
+/* Formulaire code postal (accueil et panneau d'erreur) */
+.postal-form {
+  display: flex;
+  gap: 8px;
+  max-width: 420px;
+}
+
+.postal-form input {
+  flex: 1;
+  min-width: 0;
+  height: 50px;
+  padding: 0 16px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+  /* 17 px minimum : en dessous, iOS zoome sur le champ. */
+  font-size: 17px;
+}
+
+.postal-form input:focus {
+  outline: none;
+  border-color: var(--blue);
+  box-shadow: 0 0 0 4px var(--blue-tint);
+}
+
+.postal-form button {
+  flex: none;
+  height: 50px;
+  padding: 0 22px;
+  border: 0;
+  border-radius: 980px;
+  background: var(--blue);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  transition: opacity 0.2s;
+}
+
+.postal-form button:disabled {
+  opacity: 0.4;
+}
+
+/* --------------------------------------------------------------------------
+   Écran de recherche : carte plein écran
+   -------------------------------------------------------------------------- */
+
+.search-screen {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  /* clip : l'écran ne peut pas défiler, même quand le navigateur veut montrer un élément qui a le focus. */
+  overflow: clip;
+  background: var(--bg);
+}
+
+.map {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: var(--bg);
+}
+
+/* Barre de recherche (mobile : flottante en haut) */
+.top-bar {
+  position: absolute;
+  top: calc(var(--safe-top) + 10px);
+  left: 10px;
+  right: 10px;
+  z-index: 20;
+  padding: 8px;
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow);
+  animation: fade-down 0.5s var(--ease) both;
+}
+
+.search-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.fuel-picker {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+}
+
+.fuel-picker select {
+  width: 100%;
+  height: 40px;
+  padding: 0 30px 0 36px;
+  border: 0;
+  border-radius: 980px;
+  background: var(--fill);
+  font-size: 15px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+}
+
+.fuel-picker-icon,
+.fuel-picker-chevron {
+  position: absolute;
+  pointer-events: none;
+  font-size: 17px;
+}
+
+.fuel-picker-icon {
+  left: 12px;
+  color: var(--blue);
+}
+
+.fuel-picker-chevron {
+  right: 10px;
+  font-size: 15px;
+  color: var(--secondary);
+}
+
+/* Contrôle segmenté */
+.segmented {
+  position: relative;
+  flex: none;
+  display: grid;
+  grid-template-columns: repeat(var(--segment-count), 1fr);
+  padding: 2px;
+  border-radius: 10px;
+  background: var(--fill);
+}
+
+.segmented-thumb {
+  position: absolute;
+  top: 2px;
+  bottom: 2px;
+  left: calc(2px + var(--segment-index) * (100% - 4px) / var(--segment-count));
+  width: calc((100% - 4px) / var(--segment-count));
+  border-radius: 8px;
+  background: var(--surface);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.12), 0 1px 1px rgba(0, 0, 0, 0.04);
+  transition: left 0.3s var(--ease-sheet);
+}
+
+.segmented button {
+  position: relative;
+  height: 36px;
+  padding: 0 10px;
+  border: 0;
+  background: none;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--secondary);
+  transition: color 0.2s var(--ease);
+}
+
+.segmented button[aria-checked='true'] {
+  color: var(--text);
+}
+
+/* Petits écrans : on gagne de la place pour afficher le nom complet du carburant. */
+@media (max-width: 420px) {
+  .fuel-picker-icon {
+    display: none;
+  }
+
+  .fuel-picker select {
+    padding-left: 14px;
+  }
+
+  .segmented button {
+    padding: 0 8px;
+  }
+}
+
+/* Messages flottants (chargement, erreur de localisation) */
+.toasts {
+  position: absolute;
+  top: calc(var(--safe-top) + 76px);
+  left: 50%;
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  width: max-content;
+  max-width: calc(100% - 32px);
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.toast {
+  padding: 8px 16px;
+  border-radius: 980px;
+  background: var(--glass);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  backdrop-filter: saturate(180%) blur(20px);
+  box-shadow: var(--shadow);
+  font-size: 14px;
+  font-weight: 600;
+  text-align: center;
+  animation: fade-down 0.3s var(--ease) both;
+}
+
+.toast.is-error {
+  color: var(--red);
+  border-radius: 14px;
+}
+
+/* --------------------------------------------------------------------------
+   Panneau du bas (mobile)
+   -------------------------------------------------------------------------- */
+
+.sheet {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--radius-sheet) var(--radius-sheet) 0 0;
+  background: var(--glass);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  backdrop-filter: saturate(180%) blur(20px);
+  box-shadow: 0 -2px 30px rgba(0, 0, 0, 0.14);
+  transform: translateY(var(--sheet-offset));
+  transition: transform 0.5s var(--ease-sheet);
+  will-change: transform;
+}
+
+.sheet.is-dragging {
+  transition: none;
+}
+
+.sheet-header {
+  flex: none;
+  padding: 0 12px 12px;
+  touch-action: none;
+}
+
+.sheet-handle {
+  display: block;
+  width: 100%;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: grab;
+}
+
+.sheet-handle span {
+  display: block;
+  width: 36px;
+  height: 5px;
+  margin: 0 auto;
+  border-radius: 3px;
+  background: var(--handle);
+}
+
+.sheet-content {
+  flex: 1;
+  min-height: 0;
+  padding: 0 12px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+.sheet[data-snap='peek'] .sheet-content {
+  overflow: hidden;
+}
+
+.safe-area-bottom {
+  height: var(--safe-bottom);
+}
+
+.sheet-floating {
+  position: absolute;
+  top: -60px;
+  right: 12px;
+  transition: opacity 0.25s var(--ease), transform 0.25s var(--ease);
+}
+
+.sheet[data-snap='full'] .sheet-floating {
+  opacity: 0;
+  transform: scale(0.8);
+  pointer-events: none;
+}
+
+.fab {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 0;
+  border-radius: 50%;
+  box-shadow: var(--shadow);
+  color: var(--blue);
+  font-size: 22px;
+  transition: transform 0.15s var(--ease);
+}
+
+.fab:active:not(:disabled) {
+  transform: scale(0.92);
+}
+
+/* --------------------------------------------------------------------------
+   Panneau latéral (ordinateur)
+   -------------------------------------------------------------------------- */
+
+.side-panel {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  bottom: 16px;
+  z-index: 10;
+  width: 400px;
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--radius-sheet);
+  box-shadow: var(--shadow-strong);
+  overflow: hidden;
+  animation: fade-right 0.5s var(--ease) both;
+}
+
+/* Sur ordinateur : retour + carburant + localisation sur la 1re ligne, rayon en dessous. */
+.side-panel .search-bar {
+  flex-wrap: wrap;
+  padding: 14px 14px 12px;
+}
+
+.side-panel .segmented {
+  order: 3;
+  flex-basis: 100%;
+}
+
+.side-panel-scroll {
+  flex: 1;
+  min-height: 0;
+  padding: 0 14px 16px;
+  overflow-y: auto;
+}
+
+.is-desktop .toasts {
+  top: 24px;
+  left: calc(50% + 216px);
+}
+
+/* --------------------------------------------------------------------------
+   Carte vedette
+   -------------------------------------------------------------------------- */
+
+.station-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px;
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  animation: fade-in 0.35s var(--ease) both;
+}
+
+.station-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 20px;
+  margin-bottom: -4px;
+}
+
+.eyebrow {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0;
+  color: var(--secondary);
+}
+
+.station-card.is-cheapest .eyebrow {
+  color: var(--green);
+}
+
+.station-card-main {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+}
+
+.station-card-text h2 {
+  overflow: hidden;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.25;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.station-card-text .secondary {
+  margin-top: 2px;
+}
+
+.station-card-price {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  text-align: right;
+}
+
+.station-card-price strong {
+  font-size: 22px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
+.station-card.is-cheapest .station-card-price strong {
+  color: var(--green);
+}
+
+.station-card-price span {
+  font-size: 12px;
+  color: var(--secondary);
+}
+
+.station-card-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.station-card-actions .primary {
+  flex: 1;
+}
+
+.station-logo {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  padding: 4px;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: inset 0 0 0 0.5px rgba(0, 0, 0, 0.12);
+  overflow: hidden;
+  font-size: 15px;
+  font-weight: 700;
+  color: #6e6e73;
+}
+
+.station-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* Messages dans le panneau (aucun résultat, erreur) */
+.notice {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px;
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.notice-title {
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.notice.is-error > p {
+  color: var(--red);
+  font-size: 15px;
+}
+
+.notice-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.notice .postal-form input,
+.notice .postal-form button {
+  height: 44px;
+}
+
+/* --------------------------------------------------------------------------
+   Liste groupée
+   -------------------------------------------------------------------------- */
+
+.list-section {
+  padding: 8px 0 16px;
+}
+
+.list-title {
+  margin: 10px 6px 8px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--secondary);
+}
+
+.grouped-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-radius: 14px;
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.grouped-list li {
+  position: relative;
+}
+
+.grouped-list li + li::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 92px;
+  right: 0;
+  height: 1px;
+  background: var(--separator);
+  transform: scaleY(0.5);
+}
+
+.list-row {
+  display: grid;
+  grid-template-columns: auto auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 60px;
+  padding: 10px 14px;
+  border: 0;
+  background: none;
+  text-align: left;
+  transition: background-color 0.15s var(--ease);
+}
+
+.list-row:hover {
+  background: var(--fill);
+}
+
+.list-row:active {
+  background: var(--fill-strong);
+}
+
+.list-row[aria-current='true'] {
+  background: var(--selected-bg);
+}
+
+.rank {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--fill);
+  font-size: 12px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--secondary);
+}
+
+.rank.is-cheapest {
+  background: var(--green-pin);
+  color: #fff;
+}
+
+.list-row-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.list-row-title,
+.list-row-text .secondary {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.list-row-title {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.list-row-price {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.list-row-price strong {
+  font-size: 15px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.list-row-price strong.is-cheapest {
+  color: var(--green);
+}
+
+.list-row-price .secondary {
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+/* --------------------------------------------------------------------------
+   Carte : pastilles de prix, position, contrôles Leaflet
+   -------------------------------------------------------------------------- */
+
+.pin-anchor {
+  background: none;
+  border: 0;
+}
+
+.price-pin {
+  position: absolute;
+  left: 0;
+  top: 0;
+  padding: 4px 8px;
+  border-radius: 980px;
+  background: var(--surface);
+  color: var(--text);
+  font: 600 12px/1.2 var(--font);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2), 0 0 0 0.5px rgba(0, 0, 0, 0.1);
+  transform: translate(-50%, calc(-100% - 6px));
+  transition: transform 0.2s var(--ease);
+  cursor: pointer;
+}
+
+.price-pin::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -4px;
+  z-index: -1;
+  width: 9px;
+  height: 9px;
+  background: inherit;
+  border-radius: 0 0 2px 0;
+  transform: translateX(-50%) rotate(45deg);
+}
+
+.price-pin:hover {
+  transform: translate(-50%, calc(-100% - 6px)) scale(1.08);
+}
+
+.price-pin.cheapest,
+.price-pin.selected {
+  padding: 6px 11px;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.price-pin.cheapest {
+  background: var(--green-pin);
+}
+
+.price-pin.selected {
+  background: var(--blue);
+  transform: translate(-50%, calc(-100% - 6px)) scale(1.06);
+}
+
+/* Stations au-delà des 10 moins chères : simple point, avec une zone de tap plus large. */
+.station-dot {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--surface);
+  border-radius: 50%;
+  background: #8e8e93;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+  transform: translate(-50%, -50%);
+  cursor: pointer;
+}
+
+.station-dot::before {
+  content: '';
+  position: absolute;
+  inset: -12px;
+}
+
+/* Tuiles OSM adoucies, et inversées en mode sombre. */
+.map-tiles {
+  filter: saturate(0.55) brightness(1.04) contrast(0.92);
+}
+
+.map-tiles.is-dark {
+  filter: invert(1) hue-rotate(180deg) brightness(0.92) contrast(0.86) saturate(0.35);
+}
+
+.user-dot {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 18px;
+  height: 18px;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  background: var(--user-dot);
+  box-shadow: 0 1px 5px rgba(0, 0, 0, 0.35);
+  transform: translate(-50%, -50%);
+}
+
+.user-dot::before {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  z-index: -1;
+  border-radius: 50%;
+  background: var(--user-dot);
+  animation: halo 2.2s var(--ease) infinite;
+}
+
+.leaflet-container {
+  font-family: var(--font);
+}
+
+/* Préfixe .map : le CSS de Leaflet est chargé après celui-ci, il faut une spécificité plus forte. */
+.map .leaflet-control-attribution.leaflet-control {
+  margin: 6px 8px;
+  padding: 2px 8px;
+  border-radius: 8px;
+  background: var(--glass);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  font-size: 10px;
+  color: var(--secondary);
+}
+
+.map .leaflet-control-attribution a {
+  color: var(--secondary);
+}
+
+/* Mobile : l'attribution passe sous la barre de recherche (le panneau cache le bas). */
+.search-screen:not(.is-desktop) .leaflet-top {
+  top: calc(var(--safe-top) + 72px);
+}
+
+.map .leaflet-bar.leaflet-control {
+  margin: 0 20px 24px 0;
+  border: 0;
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.map .leaflet-bar a,
+.map .leaflet-bar a:hover {
+  width: 40px;
+  height: 40px;
+  border-bottom-color: var(--separator);
+  background: var(--glass);
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
+  color: var(--text);
+  line-height: 40px;
+  text-decoration: none;
+}
+
+/* --------------------------------------------------------------------------
+   Squelettes de chargement et animations
+   -------------------------------------------------------------------------- */
+
+.skeleton {
+  border-radius: 6px;
+  background: linear-gradient(90deg, var(--fill) 25%, var(--fill-strong) 37%, var(--fill) 63%);
+  background-size: 400% 100%;
+  animation: shimmer 1.4s ease infinite;
+}
+
+@keyframes shimmer {
+  from {
+    background-position: 100% 50%;
+  }
+  to {
+    background-position: 0 50%;
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes fade-down {
+  from {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+}
+
+@keyframes fade-right {
+  from {
+    opacity: 0;
+    transform: translateX(-16px);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes halo {
+  from {
+    opacity: 0.45;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(3);
+  }
+}
+
+@keyframes pulse-opacity {
+  to {
+    opacity: 0.35;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
